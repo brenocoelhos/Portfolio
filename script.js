@@ -28,9 +28,9 @@ toggleSwitch.addEventListener("click", () => {
 /* ----- ## -- SCROLL REVEAL ANIMATION -- ## ----- */
 const sr = ScrollReveal({
   origin: "top",
-  distance: "80px",
-  duration: 2000,
-  reset: true,
+  distance: "24px",
+  duration: 600,
+  reset: false,
 });
 
 /* -- HOME -- */
@@ -51,10 +51,10 @@ sr.reveal(".top-header", {});
 
 /* -- ABOUT INFO & CONTACT INFO -- */
 const srLeft = ScrollReveal({
-  origin: "left",
-  distance: "80px",
-  duration: 2000,
-  reset: true,
+  origin: "bottom",
+  distance: "24px",
+  duration: 600,
+  reset: false,
 });
 
 document.getElementById("whatsLink").addEventListener("click", function () {
@@ -66,14 +66,13 @@ srLeft.reveal(".contact-info", { delay: 100 });
 
 /* -- ABOUT SKILLS & FORM BOX -- */
 const srRight = ScrollReveal({
-  origin: "right",
-  distance: "80px",
-  duration: 2000,
-  reset: true,
+  origin: "bottom",
+  distance: "24px",
+  duration: 600,
+  reset: false,
 });
 
 srRight.reveal(".skill", { delay: 100 });
-srRight.reveal(".skill-box", { delay: 100 });
 srRight.reveal(".form-control", { delay: 100 });
 
 /* ----- CHANGE ACTIVE LINK ----- */
@@ -99,45 +98,6 @@ function scrollActive() {
     }
   });
 }
-
-/* ----- Links dos projetos ----- */
-
-document.getElementById("apaeLink").addEventListener("click", function () {
-  window.open("https://apaecarandai.netlify.app/", "_blank");
-});
-document.getElementById("calculadoraLink").addEventListener("click", function () {
-  window.open("https://projeto-calculadora-lilac.vercel.app", "_blank");
-});
-document.getElementById("barbeariaLink").addEventListener("click", function () {
-  window.open("https://barbearia-agenda.vercel.app", "_blank");
-});
-document.getElementById("socialmusicLink").addEventListener("click", function () {
-  window.open("https://socialmusic.vercel.app", "_blank");
-});
-document.getElementById("certificadoLink").addEventListener("click", function () {
-  window.open("https://drive.google.com/drive/folders/1pvcxvwi-qeSBf8lLryQydZz-m4chy_vb?usp=sharing", "_blank");
-});
-
-
-/* ----- botão de download do curriculo----- */
-
-document.getElementById("download-btn").addEventListener("click", function () {
-  // Exibe o alerta de confirmação
-  const userConfirmed = confirm("Gostaria de baixar o PDF agora?");
-
-  if (userConfirmed) {
-    // Se o usuário confirmar, inicia o download
-    const link = document.createElement("a");
-    link.href = "./Curriculo-breno.pdf"; 
-    link.download = "Currículo-Breno-Coelho.pdf"; // Nome do arquivo baixado
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  } else {
-    // Caso o usuário cancele, exibe uma mensagem ou simplesmente não faz nada
-    alert("Download cancelado.");
-  }
-});
 
 /* ----- envia o email  ----- */
 ( async function() {
